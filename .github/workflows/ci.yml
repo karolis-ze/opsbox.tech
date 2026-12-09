@@ -19,7 +19,7 @@ jobs:
           chmod 600 ~/.ssh/id_ed25519
           ssh-keyscan -H "${{ secrets.PI_HOST }}" >> ~/.ssh/known_hosts
 
-      - name: Sync files to Raspberry Pi
+      - name: Sync files to go server
         run: |
           rsync -avz --delete \
             --exclude '.git/' \
